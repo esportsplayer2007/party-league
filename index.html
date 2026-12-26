@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party League</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>🎉 <span id="title">Party League</span></h1>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#members">Members</a>
+    <a href="#auction">Auction</a>
+    <a href="#games">Games</a>
+    <a href="#points">Points Table</a>
+    <a href="#settings">Settings</a>
+    <button onclick="musicOn = !musicOn">🎵 Music</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="party" aria-hidden="true"></div>
+<audio id="bgm" src="music/music.mp3" loop></audio>
+<div id="toast" role="status"></div>
+<script src="js/members.js"></script>
+<script src="js/store.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

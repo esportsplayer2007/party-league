@@ -1,0 +1,4 @@
+One video per member, named by number: 1.mp4, 2.mp4 ... 17.mp4
+It plays in a loop (muted) when that person comes up in the auction.
+MP4 (H.264) works best. iPhone .MOV files: convert to MP4 first.
+No video for someone? An animated clip made from their photo plays instead.

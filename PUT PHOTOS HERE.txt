@@ -1,0 +1,6 @@
+Copy the 17 photos into this folder and name them
+1.jpg, 2.jpg, 3.jpg ... 17.jpg
+(.jpeg .png .webp also work)
+
+The number matches the number in js/members.js, where you write names and ages.
+iPhone .HEIC photos do not work: save them as JPG first.

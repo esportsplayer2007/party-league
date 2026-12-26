@@ -4,7 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Party League</title>
-<link rel="stylesheet" href="css/style.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#12142b;color:#f4f4fb;font-size:16px}
+header{background:#1c1f42;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:3px solid #ffc53d}
+h1{font-size:1.5rem}
+h2{margin:28px 0 12px;font-size:1.25rem;color:#ffc53d}
+h3{font-size:1rem;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#f4f4fb;text-decoration:none;padding:8px 14px;border-radius:20px}
+nav a.on{background:#ffc53d;color:#12142b;font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:8px 20px 60px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#1c1f42;border-radius:14px;padding:14px;border:1px solid #2f3366}
+.member{text-align:center}
+.photo{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#2f3366;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;border:3px solid #474c8f}
+.photo.sm{width:40px;height:40px;font-size:1rem;border-width:2px;flex:none}
+.photo.lg{width:190px;height:190px;font-size:4rem}
+.member .name{font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.muted{color:#a9acd6;font-size:.9rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:10px;background:#2f3366;margin:4px 2px 0}
+.tag.captain{background:#ffc53d;color:#12142b;font-weight:700}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:18px}
+.stat b{display:block;font-size:2rem;color:#ffc53d}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.file{background:#474c8f;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;display:inline-block}
+button:hover,.file:hover{filter:brightness(1.2)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:#ffc53d;color:#12142b;font-weight:700}
+button.danger{background:#a8364d}
+button.small{padding:4px 10px;font-size:.85rem}
+input,select{width:100%;background:#12142b;color:#fff;border:1px solid #474c8f;border-radius:8px;padding:8px;font:inherit}
+label{display:block;font-size:.85rem;color:#a9acd6;margin-top:8px}
+input[type=file]{display:none}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#1c1f42;border-radius:14px;overflow:hidden}
+th,td{padding:11px 12px;text-align:center;border-bottom:1px solid #2f3366}
+th{background:#2f3366;font-size:.85rem}
+td.left,th.left{text-align:left}
+tr.lead td{background:#3a3320}
+.lot{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center}
+.lot .big{font-size:2.6rem;font-weight:800;color:#ffc53d}
+@media(max-width:700px){.lot{grid-template-columns:1fr;text-align:center}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffc53d;color:#12142b;padding:12px 22px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw}
+#toast.show{opacity:1}
+
+/* ---------- party theme ---------- */
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif;min-height:100vh;background:radial-gradient(circle at 10% 0,#7b1fa2 0,transparent 45%),radial-gradient(circle at 90% 20%,#d81b60 0,transparent 40%),radial-gradient(circle at 50% 100%,#1565c0 0,transparent 50%),#150a2e;background-attachment:fixed}
+header{background:rgba(24,8,48,.88);border-bottom:0;box-shadow:0 0 25px #ff3d8b88}
+header h1{font-weight:900;text-shadow:0 0 12px #ff3d8b}
+nav a{border:1px solid #ffffff22}
+nav a.on{background:linear-gradient(90deg,#ffd23f,#ff8a3d);color:#2a0a3a}
+h2{color:#ffd23f;font-size:1.5rem;text-shadow:0 0 14px #ff8a3d99}
+h2::before{content:"✨ "}
+.card{background:linear-gradient(160deg,#ffffff1f,#ffffff0a);border:1px solid #ffffff33;border-radius:20px;box-shadow:0 8px 24px #0006}
+.grid .member{transition:transform .2s}
+.grid .member:hover{transform:translateY(-5px)}
+.photo{object-position:center top;border:4px solid #ffd23f;box-shadow:0 0 18px #ff3d8b99;background:linear-gradient(135deg,#ff3d8b,#8b5cf6)}
+.photo.sm{border-width:2px;box-shadow:none}
+.photo.lg{width:220px;height:220px;border-width:6px}
+.tag{background:#ffffff26}
+button,.file{background:linear-gradient(90deg,#8b5cf6,#d946ef);border-radius:30px}
+button.primary{background:linear-gradient(90deg,#ffd23f,#ff8a3d);color:#2a0a3a}
+button.danger{background:linear-gradient(90deg,#e11d48,#9f1239)}
+input,select{background:#1b0b38;border-color:#ffffff44}
+table{background:#ffffff14}
+th{background:linear-gradient(90deg,#8b5cf6,#d946ef)}
+tr.lead td{background:#ffd23f33}
+.stat{text-align:center}
+.stat b{color:#2ee6d6}
+.team0{--team:#ff3d8b}.team1{--team:#2ee6d6}.team2{--team:#ffd23f}.team3{--team:#7dd956}
+.team{border-top:6px solid var(--team)}
+.lot{border:2px solid #ffd23f;box-shadow:0 0 35px #ffd23f66}
+.lotname{font-size:1.8rem}
+.lot .big{font-size:3.6rem;text-shadow:0 0 20px #ff8a3d}
+.paddles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:8px}
+.paddle{background:var(--team);color:#1b0b38;font-weight:800;border-radius:14px;padding:14px}
+.paddle small{display:block;font-weight:400}
+.paddle.leading{opacity:1;outline:4px solid #fff;box-shadow:0 0 22px var(--team)}
+.hero{position:relative;margin-top:20px;height:clamp(240px,44vw,500px);border-radius:24px;overflow:hidden;border:3px solid #ffd23f;box-shadow:0 0 40px #ff3d8b77}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:linear-gradient(120deg,#4a0e78,#d81b60,#ff8a3d,#1565c0,#4a0e78);background-size:300% 300%;animation:flow 8s linear infinite}
+.intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ffd23f 3px,transparent 4px);background-size:90px 90px,140px 140px;animation:fall 8s linear infinite;opacity:.6}
+.intro>*{position:relative}
+.ball{font-size:clamp(2.5rem,7vw,5rem);animation:bounce 2s ease-in-out infinite}
+.t1{font-size:clamp(1rem,2.5vw,1.6rem);animation:pop 8s infinite both}
+.t2{font-size:clamp(2.2rem,8vw,5.5rem);font-weight:900;color:#ffd23f;text-shadow:4px 4px 0 #4a0e78;animation:pop 8s .6s infinite both}
+.t3{font-size:clamp(1rem,2.5vw,1.6rem);font-weight:700;animation:pop 8s 1.4s infinite both}
+@keyframes flow{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes fall{to{background-position:0 360px,0 560px}}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(12deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}10%{opacity:1;transform:scale(1.12)}15%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+#party i{position:fixed;top:-20px;width:10px;height:16px;z-index:9;pointer-events:none;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.intro,.intro::before,.ball,.t1,.t2,.t3{animation:none}#party{display:none}}
+.pickbar{justify-content:center;margin:0 0 14px}
+.pick{font-size:1.5rem;padding:14px 40px;box-shadow:0 0 25px #ffd23f99}
+.lot{grid-template-columns:minmax(260px,360px) 1fr}
+#showcase{position:relative;width:100%;max-width:360px;margin:auto;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:5px solid #ffd23f;box-shadow:0 0 30px #ff3d8b;background:linear-gradient(160deg,#4a0e78,#d81b60)}
+#showcase video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+#showcase.has-video video{opacity:1}
+#showcase.has-video .clip{display:none}
+.clip,.clip .photo{position:absolute;inset:0}
+.clip .photo{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;display:flex}
+.clip img.back{object-fit:cover;filter:blur(18px) brightness(.6);transform:scale(1.15)}
+.clip img.front{object-fit:contain;object-position:center!important;background:none;animation:zoom 6s var(--t,0s) ease-in-out infinite alternate}
+.clip span.back{display:none}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff55 50%,transparent 60%);background-size:300% 100%;animation:shine 3s var(--t,0s) linear infinite}
+.clip::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ffd23f 3px,transparent 4px);background-size:80px 80px,130px 130px;animation:fall 8s var(--t,0s) linear infinite;opacity:.7}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 10px;text-align:center;font-size:1.4rem;font-weight:900;color:#ffd23f;background:linear-gradient(transparent,#000c)}
+#showcase .sound{position:absolute;top:8px;right:8px}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+@media(max-width:700px){.lot{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.clip .front,.shine,.clip::after{animation:none}}
+</style>
 </head>
 <body>
 <header>
@@ -21,11 +137,477 @@
 </header>
 <main id="app"></main>
 <div id="party" aria-hidden="true"></div>
-<audio id="bgm" src="music/music.mp3" loop></audio>
+<audio id="bgm" loop><source src="music.mp3"><source src="music/music.mp3"></audio>
 <div id="toast" role="status"></div>
-<script src="js/members.js"></script>
-<script src="js/store.js"></script>
-<script src="js/views.js"></script>
-<script src="js/app.js"></script>
+<script>
+/* EDIT THIS FILE with Notepad: write each person's name and age, then save.
+   Photo of number 1 goes in the photos folder as 1.jpg, number 2 as 2.jpg, and so on.
+   Video of number 1 goes in the videos folder as 1.mp4. */
+const MEMBERS = [
+  { id: 1, name: "Sri Skandh", age: "15" },
+  { id: 2, name: "Aneeka", age: "13" },
+  { id: 3, name: "Vidhya", age: "19" },
+  { id: 4, name: "Anu", age: "31" },
+  { id: 5, name: "Pranathi", age: "30" },
+  { id: 6, name: "Hari Chandana", age: "21" },
+  { id: 7, name: "Valli", age: "23" },
+  { id: 8, name: "Narasimham", age: "55" },
+  { id: 9, name: "Sridevi", age: "50" },
+  { id: 10, name: "Vijay", age: "50" },
+  { id: 11, name: "Jyothi", age: "46" },
+  { id: 12, name: "Pavan", age: "50" },
+  { id: 13, name: "Swathi", age: "46" },
+  { id: 14, name: "Kalyan", age: "43" },
+  { id: 15, name: "Jyothi", age: "36" },
+  { id: 16, name: "Swarna", age: "46" },
+  { id: 17, name: "Prabhav", age: "4" },
+];
+</script>
+<script>
+/* Data and rules. Everything is saved in this browser (localStorage). */
+const KEY = "partyLeague.v2";
+
+function freshState() {
+  return {
+    settings: { title: "Party League", budget: 20, base: { Kids: 3, Adults: 4, Seniors: 2 }, kidMax: 20, seniorMin: 35, points: [10, 5, 3, 0] },
+    edits: {},   // names, ages, photos changed inside the website
+    teams: [],   // {captainId, name, players:[{id, price}], bonus}
+    lot: null,   // {id, bid, team}
+    unsold: [],
+    games: ["Musical Chairs", "Lemon and Spoon", "Tug of War", "Dumb Charades"]
+      .map((name, i) => ({ id: i + 1, name, places: ["", "", "", ""] }))
+  };
+}
+
+/* 17 members, even if an older members.js with 16 is copied in */
+const TOTAL = 17;
+while (MEMBERS.length < TOTAL) MEMBERS.push({ id: MEMBERS.length + 1, name: "Member " + (MEMBERS.length + 1), age: "" });
+
+let state = freshState();
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && saved.edits) state = saved;
+} catch (e) { /* first run or storage blocked */ }
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { alert("Could not save in this browser. Use Settings > Download backup."); }
+}
+
+function member(id) {
+  const file = MEMBERS.find(m => m.id === id), e = state.edits[id] || {};
+  return { id, name: e.name || file.name, age: e.age !== undefined ? e.age : file.age, photo: e.photo || "" };
+}
+const allMembers = () => MEMBERS.map(m => member(m.id));
+const edit = (id, key, value) => { (state.edits[id] = state.edits[id] || {})[key] = value; };
+const money = n => "₹" + n + " L";
+const team = cid => state.teams.find(t => t.captainId === cid);
+const isCaptain = id => !!team(id);
+const soldTo = id => state.teams.find(t => t.players.some(p => p.id === id));
+const spent = t => t.players.reduce((s, p) => s + p.price, 0);
+const left = t => state.settings.budget - spent(t);
+/* Every team gets minTeam() players; leftover players go one each to different teams */
+const minTeam = () => Math.floor((MEMBERS.length - 4) / 4);
+const extras = () => (MEMBERS.length - 4) % 4;
+const canTake = t => t.players.length < minTeam() ||
+  (t.players.length === minTeam() && state.teams.filter(x => x.players.length > minTeam()).length < extras());
+
+function category(m) {
+  if (m.age === "" || m.age === null) return "Age not set";
+  if (+m.age <= state.settings.kidMax) return "Kids";
+  if (+m.age >= state.settings.seniorMin) return "Seniors";
+  return "Adults";
+}
+
+/* Members still waiting to be sold */
+const pool = () => allMembers().filter(m => !isCaptain(m.id) && !soldTo(m.id));
+
+/* Opening price depends on the age category */
+const basePrice = m => state.settings.base[category(m)] ?? state.settings.base.Adults;
+
+/* Bidding steps (lakhs): below 5 +0.5, from 5 +1, from 10 +2 */
+const step = bid => (bid < 5 ? 0.5 : bid < 10 ? 1 : 2);
+const nextBid = lot => (lot.team === null ? lot.bid : lot.bid + step(lot.bid));
+
+/* Highest bid that still leaves enough for the team's other required players. -1 means the team is full. */
+function maxBid(t, lotId) {
+  if (!canTake(t)) return -1;
+  const need = Math.max(0, minTeam() - t.players.length - 1);
+  const cheapest = pool().filter(m => m.id !== lotId).map(basePrice).sort((a, b) => a - b);
+  return Math.max(0, left(t) - cheapest.slice(0, need).reduce((x, y) => x + y, 0));
+}
+
+function standings() {
+  return state.teams.map(t => {
+    const row = { team: t, played: 0, pos: [0, 0, 0, 0], total: t.bonus || 0 };
+    state.games.forEach(g => {
+      const i = g.places.findIndex(c => c === t.captainId);
+      if (i >= 0) { row.played++; row.pos[i]++; row.total += state.settings.points[i]; }
+    });
+    return row;
+  }).sort((a, b) => b.total - a.total || b.pos[0] - a.pos[0] || b.pos[1] - a.pos[1]);
+}
+</script>
+<script>
+/* Page templates */
+const CATS = ["Kids", "Adults", "Seniors", "Age not set"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const initial = (m, size) => `<span class="photo ${size}">${esc((m.name.trim()[0] || "?").toUpperCase())}</span>`;
+
+/* Photo uploaded in the site, else photos/<number>.jpg/.jpeg/.png/.webp, else first letter */
+function photo(m, size = "") {
+  return `<img class="photo ${size}" data-id="${m.id}" data-size="${size}" alt="${esc(m.name)}"
+    src="${m.photo ? esc(m.photo) : m.id + ".jpg"}" onerror="nextPhoto(this)">`;
+}
+function nextPhoto(img) {
+  const id = +img.dataset.id, i = +(img.dataset.try || 0);
+  const files = ["jpeg", "png", "webp", "JPG"].map(x => id + "." + x)
+    .concat(["jpg", "jpeg", "png", "webp"].map(x => "photos/" + id + "." + x));
+  if (i < files.length) { img.dataset.try = i + 1; img.src = files[i]; }
+  else img.outerHTML = initial(member(id), img.dataset.size);
+}
+
+function memberCard(m, extra = "") {
+  const t = soldTo(m.id);
+  return `<div class="card member">${photo(m)}
+    <div class="name">${esc(m.name)}</div>
+    <div class="muted">${m.age === "" ? "Age not set" : "Age " + esc(m.age)}</div>
+    <span class="tag">${category(m)}</span>
+    ${isCaptain(m.id) ? '<span class="tag captain">Captain</span>' : ""}
+    ${t ? `<span class="tag">${esc(t.name)}</span>` : ""}${extra}</div>`;
+}
+
+function teamCard(t, editable) {
+  const c = member(t.captainId);
+  return `<div class="card team team${state.teams.indexOf(t)}">
+    <div class="row">${photo(c, "sm")}<div class="grow">
+      ${editable ? `<input data-field="teamName" data-id="${t.captainId}" value="${esc(t.name)}" aria-label="Team name">` : `<h3>${esc(t.name)}</h3>`}
+      <div class="muted">Captain: ${esc(c.name)}</div></div></div>
+    <div class="muted">💰 ${money(left(t))} left · ${t.players.length} players</div>
+    ${t.players.map(p => `<div class="row">${photo(member(p.id), "sm")}<span class="grow">${esc(member(p.id).name)}</span><b>${money(p.price)}</b>
+      ${editable ? `<button class="small danger" data-action="unsell" data-id="${p.id}">Undo</button>` : ""}</div>`).join("")}
+  </div>`;
+}
+
+function pointsTable() {
+  const rows = standings();
+  if (!rows.length) return `<div class="card muted">Choose captains on the Auction page to create teams.</div>`;
+  return `<div class="table-wrap"><table><tr><th>Rank</th><th class="left">Team</th><th>Played</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>Bonus</th><th>Points</th></tr>
+    ${rows.map((r, i) => `<tr class="${i === 0 && r.total > 0 ? "lead" : ""}"><td>${i + 1}</td><td class="left">${esc(r.team.name)}</td><td>${r.played}</td>
+      ${r.pos.map(n => `<td>${n}</td>`).join("")}<td>${r.team.bonus || 0}</td><td><b>${r.total}</b></td></tr>`).join("")}</table></div>`;
+}
+
+const views = {
+  dashboard() {
+    const done = state.games.filter(g => g.places.some(Boolean)).length;
+    const top = standings()[0];
+    const sold = state.teams.reduce((s, t) => s + t.players.length, 0);
+    return `<section class="hero">
+      <div class="intro"><div class="ball">🪩</div><div class="t1">Welcome to</div><div class="t2">${esc(state.settings.title)}</div>
+        <div class="t3">🔨 Auction · 🎲 Games · 🏆 Glory</div></div>
+      </section>
+    <div class="stats">
+      <div class="card stat"><b>${MEMBERS.length}</b>Members</div>
+      <div class="card stat"><b>${state.teams.length}/4</b>Captains chosen</div>
+      <div class="card stat"><b>${sold}/${MEMBERS.length - 4}</b>Players sold</div>
+      <div class="card stat"><b>${done}/${state.games.length}</b>Games played</div>
+      <div class="card stat"><b>${top && top.total > 0 ? esc(top.team.name) : "–"}</b>Leading team</div></div>
+        <h2>Auction teams</h2>${state.teams.length ? `<div class="grid wide">${state.teams.map(t => teamCard(t)).join("")}</div>` : `<div class="card muted">No teams yet. <a href="#auction" style="color:#ffc53d">Start the auction</a>.</div>`}
+    <h2>Games</h2><div class="grid wide">${state.games.map(g => `<div class="card"><h3>${esc(g.name)}</h3>
+      <div class="muted">${g.places[0] && team(g.places[0]) ? "🏆 Winner: " + esc(team(g.places[0]).name) : "Not played yet"}</div></div>`).join("")}</div>
+    <h2>Points table</h2>${pointsTable()}`;
+  },
+
+  members() {
+    return `<h2>Members: add name, age and photo</h2>
+    <p class="muted">Kids: ${state.settings.kidMax} and below · Seniors: ${state.settings.seniorMin} and above · Adults: in between.</p><br>
+    <div class="grid wide">${allMembers().map(m => `<div class="card member">${photo(m)}
+      <label>Name<input data-field="name" data-id="${m.id}" value="${esc(m.name)}"></label>
+      <label>Age<input data-field="age" data-id="${m.id}" type="number" min="1" max="120" value="${esc(m.age)}"></label>
+      <div class="btns" style="justify-content:center"><label class="file">📷 Upload photo<input type="file" accept="image/*" data-field="photo" data-id="${m.id}"></label></div></div>`).join("")}</div>`;
+  },
+
+  auction() {
+    const need = 4 - state.teams.length;
+    if (need > 0) {
+      return `<h2>Step 1: choose 4 captains (${need} more)</h2><div class="grid">${allMembers().map(m =>
+        memberCard(m, `<div class="btns" style="justify-content:center">${isCaptain(m.id)
+          ? `<button class="small danger" data-action="removeCaptain" data-id="${m.id}">Remove</button>`
+          : `<button class="small primary" data-action="captain" data-id="${m.id}">Make captain</button>`}</div>`)).join("")}</div>`;
+    }
+    const lot = state.lot, waiting = pool();
+    let stage = `<div class="card muted">${waiting.length ? "Press Random pick to bring the next player on stage." : "🎊 Auction complete! All players are in teams."}</div>`;
+    if (lot) {
+      const m = member(lot.id), lead = lot.team !== null && team(lot.team), next = nextBid(lot);
+      stage = `<div class="card lot"><div id="showcase" data-id="${m.id}"></div><div>
+        <h3 class="lotname">${esc(m.name)} <span class="tag">${category(m)}</span></h3>
+        <div class="muted">Base price ${money(basePrice(m))}</div>
+        <div class="big">${money(lot.bid)}</div>
+        <div>${lead ? "Highest bid: <b>" + esc(lead.name) + "</b> · next bid " + money(next) : "No bids yet. Tap a team to open at " + money(next)}</div>
+        <label>Tap the team that is bidding (price goes up by itself)</label>
+        <div class="paddles">${state.teams.map((t, i) => `<button class="paddle team${i} ${lot.team === t.captainId ? "leading" : ""}" data-action="bidder" data-id="${t.captainId}"
+          ${lot.team === t.captainId || maxBid(t, lot.id) < next ? "disabled" : ""}>${esc(t.name)}<small>max ${money(Math.max(0, maxBid(t, lot.id)))}</small></button>`).join("")}</div>
+        <div class="btns"><button class="primary" data-action="sold" ${lead ? "" : "disabled"}>🔨 SOLD</button>
+          <button data-action="undoBid" ${lot.history.length ? "" : "disabled"}>↩ Undo bid</button>
+          <button data-action="unsold">Unsold</button><button data-action="cancelLot">Cancel</button></div></div></div>`;
+    }
+    return `<h2>Live auction</h2>
+    ${!lot && waiting.length ? '<div class="btns pickbar"><button class="primary pick" data-action="random">🎲 Random pick</button></div>' : ""}${stage}
+    <h2>Auction pool (${waiting.length} left)</h2><div class="grid wide">${CATS.map(cat => {
+      const list = waiting.filter(m => category(m) === cat);
+      if (cat === "Age not set" && !list.length) return "";
+      return `<div class="card"><h3>${{ Kids: "🧒", Adults: "🧑", Seniors: "🧓" }[cat] || "❔"} ${cat} (${list.length}) <span class="tag">base ${money(state.settings.base[cat] ?? state.settings.base.Adults)}</span></h3>${list.map(m => `<div class="row">${photo(m, "sm")}
+        <span class="grow">${esc(m.name)} <span class="muted">${esc(m.age)}</span>${state.unsold.includes(m.id) ? ' <span class="tag">unsold</span>' : ""}</span>
+        <button class="small" data-action="lot" data-id="${m.id}">Auction</button></div>`).join("") || '<div class="muted">Empty</div>'}</div>`;
+    }).join("")}</div>
+    <h2>Teams</h2><div class="grid wide">${state.teams.map(t => `<div>${teamCard(t, true)}
+      <div class="btns"><button class="small danger" data-action="removeCaptain" data-id="${t.captainId}">Change captain</button></div></div>`).join("")}</div>`;
+  },
+
+  games() {
+    const places = ["1st", "2nd", "3rd", "4th"];
+    return `<h2>Games and results</h2>
+    ${state.teams.length < 4 ? '<div class="card muted">Choose all 4 captains on the Auction page before entering results.</div><br>' : ""}
+    <div class="grid wide">${state.games.map(g => `<div class="card">
+      <label>Game name<input data-field="gameName" data-id="${g.id}" value="${esc(g.name)}"></label>
+      ${places.map((p, i) => `<label>${p} place (${state.settings.points[i]} pts)<select data-field="place" data-id="${g.id}" data-place="${i}">
+        <option value="">– choose team –</option>${state.teams.map(t => `<option value="${t.captainId}" ${g.places[i] === t.captainId ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>`).join("")}
+      <div class="btns"><button class="small danger" data-action="deleteGame" data-id="${g.id}">Delete game</button></div></div>`).join("")}</div>
+    <div class="btns"><button class="primary" data-action="addGame">+ Add game</button></div>`;
+  },
+
+  points() {
+    return `<h2>Points table</h2>${pointsTable()}
+    <h2>Bonus or penalty points</h2><div class="grid wide">${state.teams.map(t => `<div class="card"><label>${esc(t.name)} (use a minus sign for penalty)
+      <input type="number" data-field="bonus" data-id="${t.captainId}" value="${t.bonus || 0}"></label></div>`).join("")}</div>`;
+  },
+
+  settings() {
+    const s = state.settings;
+    const num = (label, key, value) => `<label>${label}<input type="number" step="0.5" data-field="setting" data-id="${key}" value="${value}"></label>`;
+    return `<h2>Settings</h2><div class="grid wide">
+      <div class="card"><label>Party title<input data-field="setting" data-id="title" value="${esc(s.title)}"></label>
+        ${num("Wallet per team (lakhs)", "budget", s.budget)}${["Kids", "Adults", "Seniors"].map(c => num(c + " base price (lakhs)", "b" + c, s.base[c])).join("")}</div>
+      <div class="card">${num("Kids: maximum age", "kidMax", s.kidMax)}${num("Seniors: minimum age", "seniorMin", s.seniorMin)}
+        ${["1st", "2nd", "3rd", "4th"].map((p, i) => num("Points for " + p + " place", "p" + i, s.points[i])).join("")}</div>
+      <div class="card"><h3>Backup</h3><p class="muted">Download a backup after adding photos and after the auction.</p>
+        <div class="btns"><button class="primary" data-action="export">Download backup</button>
+          <label class="file">Restore backup<input type="file" accept=".json" data-field="import"></label></div>
+        <h3 style="margin-top:20px">Reset</h3><div class="btns"><button data-action="resetAuction">Reset auction and results</button>
+          <button class="danger" data-action="resetAll">Delete everything</button></div></div></div>`;
+  }
+};
+</script>
+<script>
+/* Navigation and button / input handling */
+const app = document.getElementById("app");
+const page = () => (location.hash.slice(1) in views ? location.hash.slice(1) : "dashboard");
+
+function render() {
+  app.innerHTML = views[page()]();
+  setupShowcase();
+  document.getElementById("title").textContent = state.settings.title;
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + page()));
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+/* Player on stage: videos/<number>.mp4 (or .webm) in a loop, otherwise an animated clip made from the photo.
+   The same element is reused so the video does not restart on every bid. */
+let show = null;
+function setupShowcase() {
+  const slot = document.getElementById("showcase");
+  if (!slot) { if (!state.lot) show = null; else if (show) show.node.querySelector("video")?.pause(); return; }
+  const id = Number(slot.dataset.id);
+  if (!show || show.id !== id) show = buildShowcase(member(id));
+  show.node.style.setProperty("--t", -(Date.now() - show.start) / 1000 + "s");
+  slot.replaceWith(show.node);
+  const v = show.node.querySelector("video");
+if (v) v.play().catch(e => { if (e.name === "NotAllowedError") { v.muted = true; v.play(); } });
+}
+
+function buildShowcase(m) {
+  const node = document.createElement("div");
+  node.id = "showcase";
+  node.dataset.id = m.id;
+  node.innerHTML = `<div class="clip">${photo(m, "back")}${photo(m, "front")}<div class="shine"></div></div>
+    <video loop autoplay playsinline></video>
+    <div class="caption">⭐ ${esc(m.name)} ⭐</div>
+    <button class="small sound" data-action="sound" hidden>🔊 Sound</button>`;
+  const v = node.querySelector("video"), files = [m.id + ".mp4", "videos/" + m.id + ".mp4", "videos/" + m.id + ".webm"];
+  let i = 0;
+  v.addEventListener("loadeddata", () => { node.classList.add("has-video"); node.querySelector(".sound").hidden = false; });
+  v.addEventListener("error", () => { if (++i < files.length) v.src = files[i]; else v.remove(); });
+  v.src = files[0];
+  return { id: m.id, node, start: Date.now() };
+}
+
+function celebrate() {
+  const box = document.getElementById("party"), colors = ["#ff3d8b", "#ffd23f", "#2ee6d6", "#8b5cf6", "#ff8a3d"];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i");
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${colors[i % 5]};animation-delay:${Math.random() * .6}s;animation-duration:${2 + Math.random() * 2}s`;
+    box.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+function clearResults() {
+  state.games.forEach(g => g.places = ["", "", "", ""]);
+}
+
+const actions = {
+  sound() { const v = document.querySelector("#showcase video"); if (v) v.muted = !v.muted; },
+  captain(id) {
+    if (state.teams.length >= 4) return;
+    state.teams.push({ captainId: id, name: "Team " + member(id).name, players: [], bonus: 0 });
+    state.unsold = state.unsold.filter(x => x !== id);
+    state.lot = null;
+  },
+  removeCaptain(id) {
+    if (!confirm("Remove this captain? Their team's players go back to the pool and their game results are cleared.")) return;
+    state.teams = state.teams.filter(t => t.captainId !== id);
+    state.games.forEach(g => g.places = g.places.map(c => (c === id ? "" : c)));
+    state.lot = null;
+  },
+  lot(id) {
+    // if no team can afford the base price (possible for the last player), open at the most any team has
+    const most = Math.max(0, ...state.teams.map(t => maxBid(t, id)));
+    state.lot = { id, bid: Math.min(basePrice(member(id)), most), team: null, history: [] };
+    window.scrollTo(0, 0);
+  },
+  random() {
+    const waiting = pool(), fresh = waiting.filter(m => !state.unsold.includes(m.id));
+    const list = fresh.length ? fresh : waiting;   // unsold players come back after everyone else
+    if (list.length) actions.lot(list[Math.floor(Math.random() * list.length)].id);
+  },
+  bidder(cid) {
+    const lot = state.lot, next = nextBid(lot);
+    if (lot.team === cid || next > maxBid(team(cid), lot.id)) return;
+    lot.history.push({ bid: lot.bid, team: lot.team });
+    lot.bid = next;
+    lot.team = cid;
+  },
+  undoBid() { Object.assign(state.lot, state.lot.history.pop()); },
+  sold() {
+    const { id, bid, team: cid } = state.lot;
+    const t = team(cid);
+    if (!t || bid > maxBid(t, id)) return toast("This team cannot afford that bid");
+    t.players.push({ id, price: bid });
+    state.unsold = state.unsold.filter(x => x !== id);
+    state.lot = null;
+    toast(`SOLD! ${member(id).name} goes to ${t.name} for ${money(bid)}`);
+    celebrate();
+  },
+  unsold() { if (!state.unsold.includes(state.lot.id)) state.unsold.push(state.lot.id); state.lot = null; },
+  cancelLot() { state.lot = null; },
+  unsell(id) {
+    const t = soldTo(id);
+    t.players = t.players.filter(p => p.id !== id);
+  },
+  addGame() {
+    const id = Math.max(0, ...state.games.map(g => g.id)) + 1;
+    state.games.push({ id, name: "New game", places: ["", "", "", ""] });
+  },
+  deleteGame(id) { if (confirm("Delete this game?")) state.games = state.games.filter(g => g.id !== id); },
+  export() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" }));
+    a.download = "party-league-backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  resetAuction() {
+    if (!confirm("Clear captains, teams and all game results? Members and photos stay.")) return;
+    state.teams = []; state.unsold = []; state.lot = null; clearResults();
+  },
+  resetAll() { if (confirm("Delete all members, photos, teams and results?")) state = freshState(); }
+};
+
+app.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const raw = btn.dataset.id;
+  if (btn.dataset.action === "sound") return actions.sound();   // no page redraw needed
+  actions[btn.dataset.action](raw !== undefined && !isNaN(raw) ? Number(raw) : raw);
+  save();
+  render();
+});
+
+/* Shrink photos so all 16 fit in browser storage */
+function loadPhoto(file, id) {
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const scale = Math.min(1, 640 / Math.max(img.width, img.height)), canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    edit(id, "photo", canvas.toDataURL("image/jpeg", 0.8));
+    URL.revokeObjectURL(url);
+    save();
+    render();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Could not read this photo. Please use JPG or PNG."); };
+  img.src = url;
+}
+
+app.addEventListener("change", e => {
+  const el = e.target, field = el.dataset.field, id = Number(el.dataset.id);
+  if (!field) return;
+  if (field === "photo") { if (el.files[0]) loadPhoto(el.files[0], id); return; }
+  if (field === "import") {
+    if (!el.files[0]) return;
+    el.files[0].text().then(text => {
+      const data = JSON.parse(text);
+      if (!data.edits || !data.teams || !data.games || !data.settings) throw new Error("bad file");
+      state = data; save(); render(); toast("Backup restored");
+    }).catch(() => toast("That is not a valid backup file"));
+    return;
+  }
+  let redraw = false;
+  if (field === "name") edit(id, "name", el.value.trim());
+  if (field === "age") edit(id, "age", el.value === "" ? "" : Math.max(1, Math.round(+el.value)));
+  if (field === "teamName") team(id).name = el.value.trim() || "Team " + member(id).name;
+  if (field === "gameName") state.games.find(g => g.id === id).name = el.value.trim() || "Game";
+  if (field === "bonus") { team(id).bonus = Math.round(+el.value || 0); redraw = true; }
+  if (field === "place") {
+    const g = state.games.find(x => x.id === id), cid = el.value ? Number(el.value) : "";
+    g.places = g.places.map(c => (c === cid ? "" : c));   // a team can hold only one place
+    g.places[+el.dataset.place] = cid; redraw = true;
+  }
+  if (field === "setting") {
+    const key = el.dataset.id;
+    if (key === "title") state.settings.title = el.value.trim() || "Party League";
+    else if (/^p\d$/.test(key)) state.settings.points[+key[1]] = Math.round(+el.value || 0);
+    else if (/^b[A-Z]/.test(key)) state.settings.base[key.slice(1)] = Math.max(0, +el.value || 0);
+    else state.settings[key] = Math.max(0, +el.value || 0);
+    document.getElementById("title").textContent = state.settings.title;
+  }
+  save();
+  if (redraw) render();
+});
+
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
+/* Background music */
+const bgm = document.getElementById("bgm");
+let musicOn = true, clicked = false;
+bgm.volume = 0.3;   // 0 to 1
+document.addEventListener("click", () => { clicked = true; });
+setInterval(() => {
+  const v = document.querySelector("#showcase video");
+  const videoTalking = v && !v.paused && !v.muted;
+  if (!clicked || !musicOn || videoTalking) bgm.pause();
+  else if (bgm.paused) bgm.play().catch(() => {});
+}, 300);
+</script>
 </body>
 </html>
